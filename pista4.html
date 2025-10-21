@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pista 4 — Fract</title>
+<style>
+:root{
+  --bg:#050507;
+  --accent:hsl(239, 100%, 50%);
+  --card:#0d0d10;
+  --muted:#9aa0a6;
+  --glass: rgba(255,255,255,0.03);
+}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(180deg,#040406,#0b0b0d);
+  color:#fff;
+}
+.wrap{
+  text-align:center;
+}
+.logo{
+  width:100px;
+  height:auto;
+  display:block;
+  margin:0 auto 20px;
+  filter: drop-shadow(0 0 20px white);
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 10px white); opacity: 0.9; }
+  50% { filter: drop-shadow(0 0 25px white); opacity: 1; }
+  100% { filter: drop-shadow(0 0 10px white); opacity: 0.9; }
+}
+h1{
+  font-size:28px;
+  margin-bottom:20px;
+}
+.glitchContainer{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-bottom:20px;
+}
+.glitchBox{
+  width:60px;
+  height:60px;
+  background:var(--card);
+  color:var(--accent);
+  font-size:24px;
+  font-weight:700;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:8px;
+  box-shadow:0 0 10px var(--accent);
+}
+input[type="text"]{
+  margin-top:20px;
+  padding:12px;
+  font-size:16px;
+  border-radius:6px;
+  border:none;
+  outline:none;
+  width:200px;
+  background:var(--glass);
+  color:#fff;
+  transition:0.3s;
+}
+input[type="text"]:focus{
+  box-shadow:0 0 8px var(--accent);
+}
+button{
+  margin-top:12px;
+  padding:12px 24px;
+  font-weight:700;
+  background:var(--accent);
+  color:#000;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 20px var(--accent);
+}
+button:hover{
+  transform:scale(1.05);
+}
+#successBox{
+  display:none;
+  margin-top:20px;
+  background:hsl(239, 100%, 50%);
+  color:#000;
+  padding:20px;
+  border-radius:12px;
+  animation:fadeIn 0.5s;
+}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+.small{font-size:13px;color:var(--muted);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="img/logo1.png" alt="Fract" class="logo"/> 
+
+  <h1>Pista 4 — Decodifique</h1>
+  <p>Observe os quadrados. Cada um mostra números e uma letra correta. Preste atenção para descobrir a palavra.</p>
+  
+  <div class="glitchContainer" id="glitchContainer">
+    <div class="glitchBox" id="box1"></div>
+    <div class="glitchBox" id="box2"></div>
+    <div class="glitchBox" id="box3"></div>
+    <div class="glitchBox" id="box4"></div>
+  </div>
+
+  <input type="text" id="input4" placeholder="Digite a senha">
+  <button id="btn4">Confirmar</button>
+  <p id="msg4" class="small"></p>
+
+  <div id="successBox">
+    <p>Parabéns, você decodificou a mensagem. As ruas são o palco do desconhecido - onde passos viram ecos e o concreto guarda segredos.
+O caos não vive apenas nas sombras, ele corre pelos fios, pulsa nos sinais, vibra em cada esquina.</p>
+    <button id="nextBtn">Próxima pista</button>
+  </div>
+</div>
+
+<script>
+const senha = ['R','U','A','S'];
+const boxes = [
+  document.getElementById('box1'),
+  document.getElementById('box2'),
+  document.getElementById('box3'),
+  document.getElementById('box4')
+];
+
+// Gerar números aleatórios
+function randomNumbers(count){
+  const nums = [];
+  for(let i=0;i<count;i++){
+    nums.push(Math.floor(Math.random()*10));
+  }
+  return nums;
+}
+
+// Gerar conteúdo do box com letra escondida
+function generateBox(letter){
+  const nums = randomNumbers(5).map(n=>n.toString());
+  const pos = Math.floor(Math.random()*nums.length);
+  nums.splice(pos,0,letter);
+  return nums;
+}
+
+// Mostrar letra e depois glitch contínuo
+boxes.forEach((box,i)=>{
+  const chars = generateBox(senha[i]);
+  let index = 0;
+  const interval = setInterval(()=>{
+    box.innerText = chars[index];
+    index++;
+    if(index >= chars.length){
+      clearInterval(interval);
+      startGlitch(box, senha[i]);
+    }
+  },300 + i*100);
+});
+
+// Função de glitch contínuo
+function startGlitch(box, letter){
+  setInterval(()=>{
+    const showLetter = Math.random()<0.3;
+    box.innerText = showLetter ? letter : Math.floor(Math.random()*10);
+  },150 + Math.random()*150);
+}
+
+// Validação da senha
+document.getElementById('btn4').addEventListener('click',()=>{
+  const val = document.getElementById('input4').value.trim().toLowerCase();
+  if(val==='ruas'){
+    document.getElementById('successBox').style.display='block';
+    document.getElementById('msg4').innerText='';
+  } else {
+    const inp = document.getElementById('input4');
+    inp.style.border='2px solid #f33';
+    setTimeout(()=>inp.style.border='none',400);
+    document.getElementById('msg4').innerText='Senha incorreta';
+  }
+});
+
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  window.location.href='pista5.html';
+});
+
+document.getElementById('input4').addEventListener('keypress', function(e){
+  if(e.key==='Enter') document.getElementById('btn4').click();
+});
+</script>
+</body>
+</html>

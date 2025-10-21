@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fract — Bem-vindo</title>
+<style>
+:root {
+  --bg:#050507;
+  --card:#0d0d10;
+  --accent:hsl(239, 100%, 50%);
+  --muted:#9aa0a6;
+  --glass: rgba(255,255,255,0.03);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html, body {
+  height:100%;
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,#040406,#0b0b0d);
+  color:#e9eef1;
+}
+
+.wrap {
+  max-width:600px;
+  margin:50px auto;
+  padding:20px;
+  text-align:center;
+}
+
+.logo {
+  width:100px; /* tamanho da logo */
+  height:auto;
+  display:block;
+  margin:0 auto 20px;
+  filter: drop-shadow(0 0 20px white);
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 10px white); opacity: 0.9; }
+  50% { filter: drop-shadow(0 0 25px white); opacity: 1; }
+  100% { filter: drop-shadow(0 0 10px white); opacity: 0.9; }
+}
+
+h1 {
+  margin:0;
+  font-size:28px;
+}
+
+p.lead {
+  color:var(--muted);
+  margin:12px 0 0;
+  font-size:16px;
+}
+
+button {
+  margin-top:24px;
+  padding:14px 28px;
+  background:var(--accent);
+  color:#000;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:16px;
+  box-shadow:0 0 20px var(--accent);
+}
+
+button:hover {
+  opacity:0.9;
+  transform:scale(1.05);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="img/logo1.png" alt="Fract" class="logo"/> 
+
+  <h1>Você encontrou o QR Code</h1>
+  <p class="lead">
+    Parabéns — você acaba de acessar algo ultra-secreto. Sinta-se incluído em um grupo seleto que irá descobrir fragmentos que podem revolucionar a sociedade moderna.
+  </p>
+  <p class="lead">
+    Cada pista esconde um segredo. Cada etapa revela mais do que você imagina. Este é apenas o começo.
+  </p>
+  <button id="startBtn">Descobrir a primeira pista</button>
+</div>
+
+<script>
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  window.location.href = 'pista1.html'; // leva para a primeira pista
+});
+</script>
+</body>
+</html>

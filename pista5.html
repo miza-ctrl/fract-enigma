@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pista 5 — Fract</title>
+<style>
+:root{
+  --bg:#050507;
+  --card:#0d0d10;
+  --accent:hsl(239, 100%, 50%);
+  --muted:#9aa0a6;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box;}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,#040406,#0b0b0d);
+  color:#e9eef1;
+}
+.wrap{
+  max-width:600px;
+  margin:50px auto;
+  padding:20px;
+  text-align:center;
+}
+.logo{
+  width:100px;
+  height:auto;
+  display:block;
+  margin:0 auto 20px;
+  filter: drop-shadow(0 0 20px white);
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 10px white); opacity: 0.9; }
+  50% { filter: drop-shadow(0 0 25px white); opacity: 1; }
+  100% { filter: drop-shadow(0 0 10px white); opacity: 0.9; }
+}
+h1{margin:0;font-size:28px;}
+p.lead{color:var(--muted);margin:12px 0 0;font-size:16px;line-height:1.5;}
+.card{
+  background:var(--card);
+  padding:24px;
+  border-radius:14px;
+  box-shadow:0 0 20px rgba(17, 0, 255, 0.4);
+  text-align:center;
+  position:relative;
+}
+#glitchBox{
+  font-family:'Courier New', monospace;
+  font-size:24px;
+  color:var(--accent);
+  margin-top:20px;
+  min-height:40px;
+}
+input[type="text"]{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:var(--glass);
+  color:#fff;
+  font-size:16px;
+  margin-top:16px;
+  transition:0.3s;
+}
+input[type="text"]:focus{
+  border:1px solid var(--accent);
+  outline:none;
+  box-shadow:0 0 8px var(--accent);
+}
+button{
+  margin-top:16px;
+  padding:12px 24px;
+  background:var(--accent);
+  color:#000;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:16px;
+  box-shadow:0 0 20px var(--accent);
+}
+button:hover{
+  transform:scale(1.05);
+}
+input.error{
+  animation:shake 0.4s;
+  border-color:#e03b3b;
+  box-shadow:0 0 10px #e03b3b;
+}
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  50%{transform:translateX(6px);}
+  75%{transform:translateX(-6px);}
+  100%{transform:translateX(0);}
+}
+#successBox{
+  display:none;
+  background:hsl(239, 100%, 50%);
+  color:#000;
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+  animation:fadeIn 0.5s;
+}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+.small{font-size:13px;color:var(--muted);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="img/logo1.png" alt="Fract" class="logo"/> 
+
+  <h1>Pista 5</h1>
+  <p class="lead">Decodifique o código e descubra a última senha.</p>
+
+  <div class="card">
+    <div id="glitchBox"></div>
+    <input type="text" id="input5" placeholder="Digite a senha" disabled>
+    <button id="btn5">Confirmar</button>
+    <p id="msg5" class="small"></p>
+
+    <div id="successBox">
+      <p>Parabéns, você chegou ao fim do enigma. Você está pronto para essa revelação? Somos feitos de fragmentos, e cada um deles forma algo maior. <br>BORNFROMCHAOS</p>
+      <button id="nextBtn">Descobrir</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const morseWord = "-... --- .-. -. ..-. .-. --- -- -.-. .... .- --- ..."; // BORNFROMCHAOS
+let index = 0;
+const glitchBox = document.getElementById('glitchBox');
+
+function showMorse(){
+  if(index < morseWord.length){
+    glitchBox.textContent = morseWord.slice(0,index+1) + '_';
+    index++;
+    setTimeout(showMorse,150);
+  } else {
+    glitchBox.textContent = morseWord;
+    document.getElementById('input5').disabled=false;
+  }
+}
+
+showMorse();
+
+function checkPassword() {
+  const val = document.getElementById('input5').value.trim().toLowerCase();
+  const input = document.getElementById('input5');
+  const msg = document.getElementById('msg5');
+  if(val==='bornfromchaos'){
+    document.getElementById('successBox').style.display='block';
+    msg.innerText='';
+  } else {
+    input.classList.add('error');
+    setTimeout(()=>input.classList.remove('error'),400);
+    msg.innerText='Senha incorreta';
+  }
+}
+
+document.getElementById('btn5').addEventListener('click', checkPassword);
+document.getElementById('input5').addEventListener('keypress', function(e){
+  if(e.key==='Enter') checkPassword();
+});
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  window.location.href='final.html';
+});
+</script>
+</body>
+</html>

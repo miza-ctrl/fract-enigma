@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final — Fract</title>
+<style>
+:root{
+  --bg:#050507;
+  --card:#0d0d10;
+  --accent:hsl(0, 0%, 100%);
+  --muted:#9aa0a6;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box;}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,#040406,#0b0b0d);
+  color:#e9eef1;
+}
+.wrap{
+  max-width:600px;
+  margin:50px auto;
+  padding:20px;
+  text-align:center;
+}
+.logo{
+  width: 150px;
+  height:auto;
+  display:block;
+  margin:0 auto 20px;
+  filter: drop-shadow(0 0 20px white);
+  animation: pulseGlow 2.5s ease-in-out infinite;
+  font-weight:700;
+  color:var(--accent);
+  font-size:28px;
+}
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 10px white); opacity: 0.9; }
+  50% { filter: drop-shadow(0 0 25px white); opacity: 1; }
+  100% { filter: drop-shadow(0 0 10px white); opacity: 0.9; }
+}
+h1{margin:0;font-size:24px;}
+p.lead{color:var(--muted);margin:4px 0 0;}
+.card{
+  background:var(--card);
+  padding:24px;
+  border-radius:14px;
+  box-shadow:0 0 20px rgba(255, 255, 255, 0.4);
+  text-align:center;
+  position:relative;
+  margin-bottom:20px;
+}
+.timer{
+  font-size:48px;
+  font-weight:700;
+  margin-top:20px;
+  color:var(--accent);
+}
+.links{
+  margin-top:30px;
+}
+.links a{
+  display:block;
+  color:var(--accent);
+  margin:10px 0;
+  font-size:18px;
+  text-decoration:none;
+  transition:0.3s;
+}
+.links a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img src="img/logo2.png" alt="Fract" class="logo"/>
+
+  <div class="card">
+    <h1>Lançamento Oficial</h1>
+    <div class="timer" id="countdown"></div>
+  </div>
+
+  <div class="card links">
+    <a href="https://www.fract.com.br" target="_blank">www.fract.com.br</a>
+    <a href="https://www.instagram.com/fractbornfromchaos" target="_blank">@fractbornfromchaos</a>
+  </div>
+</div>
+
+<script>
+// Cronômetro regressivo para 1º de dezembro de 2025 00:00:00
+const countdownEl = document.getElementById('countdown');
+const targetDate = new Date("2025-12-01T00:00:00");
+
+function updateCountdown(){
+  const now = new Date();
+  let diff = targetDate - now;
+  if(diff < 0) diff = 0;
+
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((diff%(1000*60))/1000);
+
+  countdownEl.innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
